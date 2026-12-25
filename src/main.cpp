@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include "Lexer.hpp"
 
 int main(int argc, char **argv){
    if(argc != 2)
@@ -15,10 +16,16 @@ int main(int argc, char **argv){
 		std::cerr << "Error: unable to open file\n";
 		return 1;
    }
+   Lexer lexer;
    std::string line;
    while(std::getline(file, line))
    {
-		std::cout << line << "\n";
+       std::vector<Token> tokens = lexer.tokenize(line);
+
+       for(const Token& token:tokens)
+       {
+		    std::cout << token.value << "\n";
+       }
    }
    return 0;
 }
